@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: How could multilingualism benefit India's poorest schoolchildren? | Nguyễn Văn Thắng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0, 0, 0, 0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-link:hover {
+            background: #e3eaf0;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .passage-text strong {
+            font-weight: 700;
+            color: #1a3d4a;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option,
+        .yn-radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+            margin-bottom: 8px;
+        }
+        .mc-option label,
+        .yn-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 4px 14px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: 0.1s;
+        }
+        .mc-option input,
+        .yn-radio-group input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .question-block {
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 700;
+            font-size: 0.75rem;
+            margin-bottom: 8px;
+            color: #1e3a45;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44, 156, 110, 0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .btn-submit:disabled {
+            background: #a0b8b0;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255, 255, 245, 0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255, 255, 245, 0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        .summary-paragraph {
+            font-size: 0.75rem;
+            line-height: 1.7;
+            margin: 16px 0;
+            background: #fffef7;
+            padding: 12px 16px;
+            border-radius: 20px;
+            border: 1px solid #e9e5d8;
+        }
+        .blank-with-number {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f5f7fb;
+            border-radius: 40px;
+            padding: 2px 10px 2px 6px;
+            margin: 0 4px;
+            border: 1px solid #dce3ec;
+        }
+        .blank-number {
+            font-weight: 800;
+            background: #e0e7ef;
+            border-radius: 30px;
+            padding: 2px 8px;
+            font-size: 0.65rem;
+            color: #1e4a5f;
+        }
+        .blank-select {
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.7rem;
+            padding: 4px 2px;
+            cursor: pointer;
+            color: #2c6e5c;
+        }
+        .blank-select:focus {
+            outline: none;
+        }
+        .blank-select:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .options-panel {
+            background: #f3f6fc;
+            border-radius: 24px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #e2edf2;
+        }
+        .option-badge {
+            background: white;
+            border-radius: 32px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #cbdbe0;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 12px;
+            padding: 6px 10px;
+            margin-top: 6px;
+            font-size: 0.65rem;
+        }
+        .correct-answer-indicator {
+            display: inline-block;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            margin-left: 6px;
+        }
+        .correct-answer-indicator.pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        .correct-answer-indicator.fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        .radio-group-vertical label {
+            display: flex !important;
+            width: 100%;
+            border-radius: 12px !important;
+            padding: 6px 14px !important;
+        }
+        .radio-group-vertical .mc-option {
+            flex-direction: column;
+            gap: 4px;
+        }
+        .mc-option label {
+            flex: 1 1 auto;
+        }
+
+        @media (max-width: 950px) {
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-section,
+            .quiz-section {
+                width: 100%;
+                height: auto;
+                border-right: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- LEFT: READING PASSAGE -->
+        <div class="reading-section">
+            <div>
+                <h1>📖 How could multilingualism benefit India's poorest schoolchildren?</h1>
+                <div class="brand-group">
+                    <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng - Academic Reading</a>
+                    <span class="badge-passage"><i class="fas fa-book-open"></i> Cambridge 21 Test 4 Passage 2</span>
+                </div>
+            </div>
+
+            <div class="passage-text">
+                <p>The crowded and bustling streets of Delhi teem with life. Stop to listen and, above the din of rickshaws and buses, you'll hear a multitude of languages, as more than 20 million people go about their daily lives. Many were born and raised here, and many millions more have recently made India's capital their home, having moved from surrounding neighbourhoods, cities and states or across the country, often in the hope of gaining better jobs and a better life. Some arrive speaking fluent Hindi, the dominant language in Delhi (and the official language of government), but many arrive speaking any number of India's 22 officially recognised languages, let alone the hundreds of regional languages in a country of more than 1.3 billion people.</p>
+
+                <p>A team of researchers led by Professor Ianthi Tsimpli of Cambridge University is currently working on a project collecting data on 1,000 primary-age children in Delhi and the cities of Hyderabad and Bihar. The overriding aim of the four-year project, called <strong>'Multilingualism and Multiliteracy'</strong>, is to find out why in a country where multilingualism is so common (more than 255 million people in India speak at least two languages, and nearly 90 million speak three or more languages), the many benefits of speaking more than one language, observed in schools in Europe for instance, do not apply to many of India's schoolchildren.</p>
+
+                <p>'Each year across India, 600,000 children are tested, and year after year over 50% of children in <strong>Standard 5</strong> [ten-year-olds] cannot read a <strong>Standard 2</strong> [seven-year-olds] task fluently, and just under 50% of them cannot solve a Standard 2 subtraction task,' says Tsimpli. She explains that low educational achievement can lead to many of these students dropping out of school – a problem disproportionately affecting female students.</p>
+
+                <p>Tsimpli and her colleagues are investigating whether these low learning outcomes could be caused by an Indian school system where the language that children are taught in often differs from the language used at home. The research project, which focuses on 8 to 11-year-old schoolchildren in rural and urban areas, collects data on whether the schoolchildren live in slum or non-slum areas. Many of the children have moved from remote, rural areas to urban areas. They are so poor they have to live in slums and, as a result of migration, they may speak languages that are different from the regional language.</p>
+
+                <p>Having already tested 1,000 children, the researchers will now embark on retesting them. They intend to look not only at test results, but also at variables such as the standard of schooling, the environment and the teaching practices themselves. It's possible that one of the causes of low performance is the lack of pupil-centred teaching methods; in many Indian primary schools the teacher dominates and there is little room for independent learning.</p>
+
+                <p>Although the findings are at a preliminary stage, Tsimpli and her team have found that the medium of instruction used in schools, especially English, may hold back those children who have little familiarity with, or exposure to, the language before starting school and outside of school life. According to Tsimpli, most of the evidence from this and other projects shows that English instruction for children from low socio-economic areas might not be the best way for them to learn, at least in the first three years of primary education.</p>
+
+                <p>'What we would recommend for everyone, not just low socio-economic status children, would be to start learning in the language they feel comfortable learning in ... English can still be used, but perhaps not as the medium of instruction in primary schools. It could, for example, be one of the subjects that are being taught alongside other subjects. We are not suggesting that English be withdrawn – that ship has sailed – but we perhaps have to think more about learner needs. There is perhaps too much uniformity in teaching and less tailoring to the children's language abilities and needs,' says Tsimpli.</p>
+
+                <p>While the preliminary results show there is no difference in general intelligence among boys and girls from slum areas versus those from urban poor backgrounds, an unanticipated finding has been that children from slum backgrounds do not seem to lag behind children from other urban poor backgrounds – and in some cases outperform them (e.g. in numeracy and literacy tasks). According to the researchers, this unexpected finding may be down to the life experiences of children growing up in slums. They are likely to mature faster and come into closer contact with the numeracy skills essential for day-to-day survival.</p>
+
+                <p>The project has already caught the attention of government ministers, who are keen to use the findings of the study to inform and adjust school policy in Delhi and the wider state. 'They are as keen as us to understand how the challenging context of deprivation can be attenuated when focusing on the languages children learn and use while at school. Our findings don't mean you're doomed if you're poor. It may be that these low learning outcomes are because of the way education is provided in India, with a huge focus on Hindi and English as the mediums of instruction, to the potential detriment of children unfamiliar with those languages,' explains Tsimpli.</p>
+
+                <p>'Language is central to the way knowledge is transferred – so the medium of instruction is obviously hugely influential. We hope to ... show that problem solving, numeracy and literacy can and do improve in children who are educated in a language of instruction they know. The trick may be to bridge school skills with life skills and make use of the richness of a child's life experience to help them learn in the most effective ways possible,' says Tsimpli.</p>
+            </div>
+        </div>
+
+        <!-- RIGHT: QUIZ SECTION -->
+        <div class="quiz-section">
+            <div class="score-area">
+                <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+                <span id="scoreDisplay">0 / 13</span>
+                <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+            </div>
+
+            <!-- QUESTIONS 14–19 : Summary Completion -->
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 14–19</div>
+                <div class="instruction-text">
+                    Complete the summary using the list of words, <strong>A–J</strong>, below.<br>
+                    Write the correct letter, <strong>A–J</strong>, in boxes <strong>14–19</strong> on your answer sheet.
+                </div>
+
+                <!-- Options panel -->
+                <div class="options-panel">
+                    <span class="option-badge"><strong>A</strong> basic outlook</span>
+                    <span class="option-badge"><strong>B</strong> employment opportunities</span>
+                    <span class="option-badge"><strong>C</strong> wealthy visitors</span>
+                    <span class="option-badge"><strong>D</strong> distant country</span>
+                    <span class="option-badge"><strong>E</strong> primary objective</span>
+                    <span class="option-badge"><strong>F</strong> similar advantages</span>
+                    <span class="option-badge"><strong>G</strong> thriving economy</span>
+                    <span class="option-badge"><strong>H</strong> nearby district</span>
+                    <span class="option-badge"><strong>I</strong> dense population</span>
+                    <span class="option-badge"><strong>J</strong> new immigrants</span>
+                </div>
+
+                <!-- Summary paragraph with numbered blanks -->
+                <div class="summary-paragraph">
+                    <strong>Multilingualism in Delhi</strong><br><br>
+                    The city of Delhi has a
+                    <span class="blank-with-number"><span class="blank-number">14</span>
+                        <select id="select14" class="blank-select">
+                            <option value="">—</option>
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                            <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                            <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                        </select>
+                    </span>
+                    and as you walk through its streets you hear people speaking a variety of languages.
+                    Some of them have spent their entire life in Delhi, while others are
+                    <span class="blank-with-number"><span class="blank-number">15</span>
+                        <select id="select15" class="blank-select">
+                            <option value="">—</option>
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                            <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                            <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                        </select>
+                    </span>
+                    . Whether they have come from a
+                    <span class="blank-with-number"><span class="blank-number">16</span>
+                        <select id="select16" class="blank-select">
+                            <option value="">—</option>
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                            <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                            <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                        </select>
+                    </span>
+                    or have travelled from the other side of India, they have all come in search of things such as improved
+                    <span class="blank-with-number"><span class="blank-number">17</span>
+                        <select id="select17" class="blank-select">
+                            <option value="">—</option>
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                            <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                            <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                        </select>
+                    </span>
+                    .<br><br>
+                    A team of researchers led by Professor Ianthi Tsimpli of Cambridge University is collecting data on primary-age schoolchildren in Delhi and other Indian cities. The
+                    <span class="blank-with-number"><span class="blank-number">18</span>
+                        <select id="select18" class="blank-select">
+                            <option value="">—</option>
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                            <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                            <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                        </select>
+                    </span>
+                    of the research is to discover why multilingual Indian schoolchildren do not experience
+                    <span class="blank-with-number"><span class="blank-number">19</span>
+                        <select id="select19" class="blank-select">
+                            <option value="">—</option>
+                            <option value="A">A</option><option value="B">B</option><option value="C">C</option>
+                            <option value="D">D</option><option value="E">E</option><option value="F">F</option>
+                            <option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                        </select>
+                    </span>
+                    to those that multilingual schoolchildren in Europe experience.
+                </div>
+                <div id="exp-summary" class="explanation-box"></div>
+            </div>
+
+            <!-- QUESTIONS 20–23 : YES / NO / NOT GIVEN -->
+            <div class="quiz-card">
+                <div class="section-title">🔍 Questions 20–23</div>
+                <div class="instruction-text">
+                    In boxes <strong>20–23</strong> on your answer sheet, write<br>
+                    <strong>YES</strong> – if the statement agrees with the claims of the writer<br>
+                    <strong>NO</strong> – if the statement contradicts the claims of the writer<br>
+                    <strong>NOT GIVEN</strong> – if it is impossible to say what the writer thinks about this
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text"><strong>20.</strong> Ten-year-old Indian schoolchildren tend to perform better in literacy tests than in numeracy tests.</div>
+                    <div class="yn-radio-group">
+                        <label><input type="radio" name="q20" value="YES"> Yes</label>
+                        <label><input type="radio" name="q20" value="NO"> No</label>
+                        <label><input type="radio" name="q20" value="NOT GIVEN"> Not Given</label>
+                    </div>
+                    <div id="exp-20" class="explanation-box"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text"><strong>21.</strong> Tsimpli had problems convincing some female students to take part in the study.</div>
+                    <div class="yn-radio-group">
+                        <label><input type="radio" name="q21" value="YES"> Yes</label>
+                        <label><input type="radio" name="q21" value="NO"> No</label>
+                        <label><input type="radio" name="q21" value="NOT GIVEN"> Not Given</label>
+                    </div>
+                    <div id="exp-21" class="explanation-box"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text"><strong>22.</strong> Tsimpli and her team wanted to know if there is a connection between poor academic performance and being taught in an unfamiliar language.</div>
+                    <div class="yn-radio-group">
+                        <label><input type="radio" name="q22" value="YES"> Yes</label>
+                        <label><input type="radio" name="q22" value="NO"> No</label>
+                        <label><input type="radio" name="q22" value="NOT GIVEN"> Not Given</label>
+                    </div>
+                    <div id="exp-22" class="explanation-box"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text"><strong>23.</strong> The researchers have decided against investigating the impact teaching methodology may have on learning outcomes.</div>
+                    <div class="yn-radio-group">
+                        <label><input type="radio" name="q23" value="YES"> Yes</label>
+                        <label><input type="radio" name="q23" value="NO"> No</label>
+                        <label><input type="radio" name="q23" value="NOT GIVEN"> Not Given</label>
+                    </div>
+                    <div id="exp-23" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS 24–26 : Multiple Choice -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 24–26</div>
+                <div class="instruction-text">Choose the correct letter, <strong>A</strong>, <strong>B</strong>, <strong>C</strong> or <strong>D</strong>.</div>
+
+                <div class="question-block">
+                    <div class="question-text"><strong>24.</strong> What point does the writer make about primary schools in India in the sixth paragraph?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q24" value="A"> A. Exposure to English outside of school is of limited benefit.</label>
+                        <label><input type="radio" name="q24" value="B"> B. Children learn English more easily when they are well motivated.</label>
+                        <label><input type="radio" name="q24" value="C"> C. Poor children may be disadvantaged further by being instructed in English.</label>
+                        <label><input type="radio" name="q24" value="D"> D. There is little consistency across schools with regard to instruction in English.</label>
+                    </div>
+                    <div id="exp-24" class="explanation-box"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text"><strong>25.</strong> What is Tsimpli suggesting when she uses the phrase 'that ship has sailed'?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q25" value="A"> A. The findings of the report may be of little help to some Indian schoolchildren.</label>
+                        <label><input type="radio" name="q25" value="B"> B. Instruction in English could be better adapted to the needs of schoolchildren.</label>
+                        <label><input type="radio" name="q25" value="C"> C. Schools have had limited success in teaching English as a separate subject.</label>
+                        <label><input type="radio" name="q25" value="D"> D. It is too late to remove English completely as a language of instruction in schools.</label>
+                    </div>
+                    <div id="exp-25" class="explanation-box"></div>
+                </div>
+
+                <div class="question-block">
+                    <div class="question-text"><strong>26.</strong> In the eighth paragraph, what do we learn has surprised researchers?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q26" value="A"> A. Boys and girls from low socio-economic groups have similar general intelligence levels.</label>
+                        <label><input type="radio" name="q26" value="B"> B. The age at which children move into a slum does not affect their academic performance.</label>
+                        <label><input type="radio" name="q26" value="C"> C. Slum children and children from other urban poor backgrounds have similar life experiences.</label>
+                        <label><input type="radio" name="q26" value="D"> D. The literacy and numeracy skills of slum children are not lower than those of children from other urban poor backgrounds.</label>
+                    </div>
+                    <div id="exp-26" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <button id="submitBtn" class="btn-submit">✅ Check Answers &amp; Show Explanations</button>
+        </div>
+    </div>
+
+    <script>
+        // CORRECT ANSWERS (Cambridge 21 Test 4 Passage 2)
+        const CORRECT = {
+            q14: "I",
+            q15: "J",
+            q16: "H",
+            q17: "B",
+            q18: "E",
+            q19: "F",
+            q20: "NO",
+            q21: "NOT GIVEN",
+            q22: "YES",
+            q23: "NO",
+            q24: "C",
+            q25: "D",
+            q26: "D"
+        };
+
+        let submitted = false;
+
+        function getSelectValue(id) {
+            const sel = document.getElementById(id);
+            return sel ? sel.value : "";
+        }
+
+        function getRadioValue(name) {
+            const radio = document.querySelector(`input[name="${name}"]:checked`);
+            return radio ? radio.value : "";
+        }
+
+        function collectAnswers() {
+            return {
+                q14: getSelectValue("select14"),
+                q15: getSelectValue("select15"),
+                q16: getSelectValue("select16"),
+                q17: getSelectValue("select17"),
+                q18: getSelectValue("select18"),
+                q19: getSelectValue("select19"),
+                q20: getRadioValue("q20"),
+                q21: getRadioValue("q21"),
+                q22: getRadioValue("q22"),
+                q23: getRadioValue("q23"),
+                q24: getRadioValue("q24"),
+                q25: getRadioValue("q25"),
+                q26: getRadioValue("q26")
+            };
+        }
+
+        function getExplanation(qNum, userAns, correctAns) {
+            const explanations = {
+                14: "Paragraph 1: 'The crowded and bustling streets of Delhi teem with life' → the city has a <strong>dense population</strong> (I). Correct: <strong>I</strong>.",
+                15: "Paragraph 1: 'many millions have recently made India's capital their home' → they are <strong>new immigrants</strong> (J). Correct: <strong>J</strong>.",
+                16: "Paragraph 1: 'having moved from surrounding neighbourhoods, cities and states' → from a <strong>nearby district</strong> (H). Correct: <strong>H</strong>.",
+                17: "Paragraph 1: 'often in the hope of gaining better jobs and a better life' → in search of improved <strong>employment opportunities</strong> (B). Correct: <strong>B</strong>.",
+                18: "Paragraph 2: 'The overriding aim of the four-year project' → the <strong>primary objective</strong> (E). Correct: <strong>E</strong>.",
+                19: "Paragraph 2: 'the many benefits of speaking more than one language, observed in schools in Europe' → <strong>similar advantages</strong> (F). Correct: <strong>F</strong>.",
+                20: "Paragraph 3: 'over 50% ... cannot read ... fluently, and just under 50% ... cannot solve ... subtraction.' More children struggle with reading than with maths, so they perform <em>better</em> in numeracy than literacy. The statement says they perform better in literacy → contradicts the passage. Correct: <strong>NO</strong>.",
+                21: "The passage mentions that low educational achievement leads to girls dropping out of school, but there is no mention of Tsimpli having problems convincing female students to participate. Correct: <strong>NOT GIVEN</strong>.",
+                22: "Paragraph 4: 'investigating whether these low learning outcomes could be caused by an Indian school system where the language that children are taught in often differs from the language used at home.' → Yes, they wanted to investigate this connection. Correct: <strong>YES</strong>.",
+                23: "Paragraph 5: 'They intend to look not only at test results, but also at variables such as the standard of schooling, the environment and the teaching practices themselves.' → They ARE investigating teaching methodology. The statement says they decided against it → contradicts. Correct: <strong>NO</strong>.",
+                24: "Paragraph 6: 'English instruction for children from low socio-economic areas might not be the best way for them to learn, at least in the first three years of primary education.' → Poor children may be disadvantaged further by English instruction. Correct: <strong>C</strong>.",
+                25: "Paragraph 7: 'We are not suggesting that English be withdrawn – that ship has sailed – but we perhaps have to think more about learner needs.' → It is too late to remove English completely. Correct: <strong>D</strong>.",
+                26: "Paragraph 8: 'an unanticipated finding has been that children from slum backgrounds do not seem to lag behind children from other urban poor backgrounds – and in some cases outperform them.' → Slum children's skills are not lower. Correct: <strong>D</strong>."
+            };
+
+            let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+            let userDisplay = (userAns === "" || !userAns) ? "(not answered)" : userAns;
+            return `<strong>${status}</strong><br>Your answer: ${userDisplay} &nbsp;|&nbsp; Correct: <strong>${correctAns}</strong><br><br>📖 ${explanations[qNum]}`;
+        }
+
+        function evaluateQuiz() {
+            if (submitted) return;
+            const user = collectAnswers();
+            let totalScore = 0;
+
+            // Summary 14-19
+            let summaryHtml = `<strong>📋 Summary answers (14–19)</strong><br>`;
+            for (let i = 14; i <= 19; i++) {
+                const q = `q${i}`;
+                const correct = CORRECT[q];
+                const userAns = user[q];
+                const ok = (userAns === correct);
+                if (ok) totalScore++;
+                const statusIcon = ok ? '✅' : '❌';
+                summaryHtml += `<p><strong>${i}.</strong> Your: ${userAns || 'blank'} → ${statusIcon} ${ok ? 'Correct' : 'Wrong (correct: '+correct+')'}</p>`;
+            }
+            summaryHtml += `<div class="word-detail"><strong>Answer key:</strong> 14=I, 15=J, 16=H, 17=B, 18=E, 19=F</div>`;
+            const summaryExp = document.getElementById("exp-summary");
+            if (summaryExp) {
+                summaryExp.innerHTML = summaryHtml;
+                summaryExp.classList.add("show");
+            }
+
+            // YN 20-23 and MC 24-26
+            for (let i = 20; i <= 26; i++) {
+                const q = `q${i}`;
+                const correct = CORRECT[q];
+                const userAns = user[q];
+                if (userAns === correct) totalScore++;
+                const expDiv = document.getElementById(`exp-${i}`);
+                if (expDiv) {
+                    expDiv.innerHTML = getExplanation(i, userAns, correct);
+                    expDiv.classList.add("show");
+                }
+            }
+
+            document.getElementById("scoreDisplay").innerText = `${totalScore} / 13`;
+
+            // Disable all interactive elements
+            document.querySelectorAll('select, input[type="radio"], .btn-submit').forEach(el => {
+                if (el.id !== "resetQuizBtn") el.disabled = true;
+            });
+            submitted = true;
+        }
+
+        function resetQuiz() {
+            submitted = false;
+            // reset selects 14-19
+            for (let i = 14; i <= 19; i++) {
+                const sel = document.getElementById(`select${i}`);
+                if (sel) sel.value = "";
+            }
+            // reset radio groups 20-26
+            for (let i = 20; i <= 26; i++) {
+                document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+                const exp = document.getElementById(`exp-${i}`);
+                if (exp) exp.classList.remove("show");
+            }
+            const summaryExp = document.getElementById("exp-summary");
+            if (summaryExp) summaryExp.classList.remove("show");
+            // enable all
+            document.querySelectorAll('select, input[type="radio"], .btn-submit').forEach(el => {
+                el.disabled = false;
+            });
+            document.getElementById("scoreDisplay").innerText = "0 / 13";
+        }
+
+        document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+        document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+    </script>
+</body>
+</html>
